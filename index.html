@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sMesBot — Многофункциональный Discord-бот от sMes Team</title>
+  <meta name="description" content="sMesBot — бот для модерации, прозрачных прав, уведомлений и музыки. Красивые embed’ы, логирование и надёжность.">
+  <link rel="stylesheet" href="styles.css">
+  <style>.icon{width:20px;height:20px;}</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="inner container">
+    <div class="brand">🤖 sMesBot <small>by sMes Team</small></div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="commands.html">Документация</a>
+      <a href="privacy.html">Политика</a>
+      <a href="terms.html">Условия использования</a>
+      <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1380274568463122472&permissions=8&integration_type=0&scope=bot" target="_blank">
+        <img class="icon" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f517.svg" alt="">
+        <span>Пригласить бота</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-content">
+    <h1>🤖 sMesBot</h1>
+    <p class="subtitle">Модерация. Прозрачность. Эстетика.<br>Ваш сервер — под контролем и с комфортом.</p>
+    <div class="hero-buttons">
+      <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1380274568463122472&permissions=8&integration_type=0&scope=bot" target="_blank">
+        <img class="icon" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f517.svg" alt="">
+        <span>Добавить на сервер</span>
+      </a>
+      <a class="btn ghost" href="commands.html">📜 Смотреть команды</a>
+    </div>
+    <div class="badges hero-badges">
+      <span>⚡ Быстрый</span>
+      <span>🔒 Безопасный</span>
+      <span>🎭 Простой в освоении</span>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <section class="grid">
+    <article class="card"><h3>👑 Модерация</h3><p>Выдача/снятие ролей, управление правами, логи действий модераторов.</p></article>
+    <article class="card"><h3>📊 Система уровней</h3><p>Команды распределены по уровням 0–6 для гибкого контроля доступа.</p></article>
+    <article class="card"><h3>📢 Уведомления</h3><p>Красивые embed‑анонсы и персональные сообщения.</p></article>
+    <article class="card"><h3>🎵 Музыка</h3><p>Проигрывание треков, очередь, повтор, перемешивание.</p></article>
+    <article class="card"><h3>🎨 Эстетика</h3><p>Фирменные стили, аккуратные карточки и понятные статусы.</p></article>
+    <article class="card"><h3>🔄 Надёжность</h3><p>Защитное программирование, атомарные операции, самовосстановление.</p></article>
+  </section>
+
+  <section style="margin-top:40px;">
+    <h2>📚 FAQ — Часто задаваемые вопросы</h2>
+    <div class="card faq-item"><h4>Как пригласить бота на сервер?</h4><p>Нажмите кнопку «Добавить на сервер» вверху страницы и выберите свой сервер в окне Discord.</p></div>
+    <div class="card faq-item"><h4>Как узнать, какие команды мне доступны?</h4><p>Используйте команду <span class="kbd">/help</span> — бот покажет список команд в зависимости от вашего уровня доступа.</p></div>
+    <div class="card faq-item"><h4>Как изменить уровень доступа?</h4><p>Администраторы могут использовать <span class="kbd">/arang</span> и <span class="kbd">/change_lvl</span> для управления доступом.</p></div>
+    <div class="card faq-item"><h4>Где получить помощь?</h4><p>Напишите в поддержку sMes Team или используйте <span class="kbd">/help</span> для подсказок прямо в Discord.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner container">
+    <div>© <span id="y"></span> sMes Team</div>
+    <nav class="footer-nav">
+      <a href="index.html">Главная</a>
+      <a href="commands.html">Документация</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <a href="terms.html">Условия использования</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+document.addEventListener("DOMContentLoaded", () => {
+  const elements = document.querySelectorAll('.card, .btn, .hero-content');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  elements.forEach(el => observer.observe(el));
+});
+</script>
+</body>
+</html>

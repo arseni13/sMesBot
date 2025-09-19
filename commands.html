@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Документация — sMesBot</title>
+  <meta name="description" content="Список команд sMesBot по уровням доступа.">
+  <link rel="stylesheet" href="styles.css">
+  <style>.icon{width:20px;height:20px;}</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="inner container">
+    <div class="brand">🤖 sMesBot <small>by sMes Team</small></div>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="commands.html">Документация</a>
+      <a href="privacy.html">Политика</a>
+      <a href="terms.html">Условия использования</a>
+      <a class="btn primary" href="https://discord.com/oauth2/authorize?client_id=1380274568463122472&permissions=8&integration_type=0&scope=bot" target="_blank">
+        <img class="icon" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f517.svg" alt="">
+        <span>Пригласить бота</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>📜 Команды и уровни доступа</h1>
+      <p class="subtitle">Команды доступны согласно вашему уровню доступа. Используйте <span class="kbd">/help</span>, чтобы увидеть только доступные вам.</p>
+    </div>
+  </section>
+
+  <h2 class="level">Уровень 6</h2>
+  <div class="card">
+    <p>/arang — Выдать уровень доступа пользователю</p>
+    <p>/change_lvl — Сменить уровень доступа к команде</p>
+    <p>/prefix — Изменить префикс команд</p>
+  </div>
+
+  <h2 class="level">Уровень 5</h2>
+  <div class="card">
+    <p>/kickall — Выгнать всех пользователей по роли</p>
+  </div>
+
+  <h2 class="level">Уровень 4</h2>
+  <div class="card">
+    <p>/hard_ban — Забанить пользователя на всех серверах</p>
+    <p>/unhardban — Разбанить пользователя на всех серверах</p>
+    <p>/hard_kick — Кикнуть пользователя на всех серверах</p>
+  </div>
+
+  <h2 class="level">Уровень 3</h2>
+  <div class="card">
+    <p>/ban — Забанить пользователя</p>
+    <p>/unban — Разбанить пользователя</p>
+    <p>/news — Отправить embed-новость</p>
+    <p>/role_add — Добавить роль в список смены цвета</p>
+    <p>/role_clear — Убрать роль из списка смены цвета</p>
+    <p>/role_list — Список ролей, которые меняют цвет</p>
+  </div>
+
+  <h2 class="level">Уровень 2</h2>
+  <div class="card">
+    <p>/clear — Удалить последние N сообщений</p>
+    <p>/kick — Кикнуть пользователя</p>
+    <p>/twinks — Проверить пользователей на двух серверах</p>
+  </div>
+
+  <h2 class="level">Уровень 1</h2>
+  <div class="card">
+    <p>/gc — Информация о боте</p>
+    <p>/pm — Уведомление в ЛС</p>
+    <p>/admins — Список пользователей с уровнями доступа</p>
+    <p>/alist — Список наказаний</p>
+    <p>/mute — Мут текста</p>
+    <p>/vmute — Мут голоса</p>
+    <p>/unmute — Снять мут</p>
+    <p>/server_info — Информация о сервере</p>
+    <p>/user_info — Информация о пользователе</p>
+  </div>
+
+  <h2 class="level">Уровень 0</h2>
+  <div class="card">
+    <p>/clear_ls — Удалить последние N сообщений бота в ЛС</p>
+    <p>/help — Список команд</p>
+    <p>/nowplaying — Показать текущий трек</p>
+    <p>/play — Проиграть трек</p>
+    <p>/skip — Пропустить трек</p>
+    <p>/pause — Пауза/продолжить</p>
+    <p>/queue — Показать очередь</p>
+    <p>/repeat — Повтор трека</p>
+    <p>/shuffle — Перемешать очередь</p>
+    <p>/clearqueue — Очистить очередь</p>
+    <p>/stop — Остановить и выйти</p>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner container">
+    <div>© <span id="y"></span> sMes Team</div>
+    <nav class="footer-nav">
+      <a href="index.html">Главная</a>
+      <a href="commands.html">Документация</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <a href="terms.html">Условия использования</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+document.addEventListener("DOMContentLoaded", () => {
+  const elements = document.querySelectorAll('.card, .hero-content');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  elements.forEach(el => observer.observe(el));
+});
+</script>
+</body>
+</html>
